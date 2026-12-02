@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="한국의 개인 신용평가, 신용점수 조회와 소비자 권리를 공식 출처로 찾아보는 백과사전">
+<title>개인 신용평가 백과사전</title>
+<style>
+:root {
+  color-scheme: light;
+  --navy: #10263b;
+  --ink: #152c40;
+  --muted: #4b6170;
+  --teal: #005c55;
+  --line: #d7e2e4;
+  --paper: #f3f7f7;
+  --white: #fff;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: 1rem; }
+body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.65; overflow-wrap: anywhere; }
+a { color: var(--teal); text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #187f78; outline-offset: 4px; }
+.wrap { width: min(1088px, calc(100% - 56px)); margin-inline: auto; }
+.skip { position: absolute; top: .5rem; left: .5rem; z-index: 5; padding: .5rem; background: white; transform: translateY(-150%); }
+.skip:focus { transform: none; }
+.bar { background: var(--navy); color: white; border-bottom: 1px solid #395163; }
+.bar .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1rem; }
+.brand { display: flex; gap: .65rem; align-items: center; font-weight: 700; margin: 0; }
+.brand-dot { display: inline-block; width: .8rem; height: .8rem; background: #81e3ca; border-radius: 3px; }
+nav { display: flex; gap: clamp(.7rem, 3vw, 2rem); flex-wrap: wrap; }
+nav a { color: #d9e9ef; text-decoration: none; font-size: .9rem; }
+nav a:hover { text-decoration: underline; }
+.hero { background: var(--navy); color: white; }
+.hero-grid { display: grid; grid-template-columns: 1.35fr .85fr; gap: 3rem; align-items: center; padding-block: clamp(2.6rem, 7vw, 5.1rem); }
+.hero-label { color: #91e5cf; font-size: .9rem; font-weight: 700; margin: 0 0 .8rem; }
+h1 { font-size: clamp(2.45rem, 5.5vw, 4.35rem); letter-spacing: -.085em; line-height: 1.12; margin: 0; word-break: keep-all; }
+.hero-copy > p:not(.hero-label) { margin: 1.3rem 0 0; color: #cfdee6; max-width: 34rem; word-break: keep-all; }
+.scale-panel { padding: clamp(1.1rem, 3vw, 1.8rem); border: 1px solid #4b6578; border-radius: 18px; background: #19354b; }
+.scale-name { margin: 0; color: #d5e7ea; font-weight: 700; font-size: .9rem; }
+.scale-value { margin: .1rem 0 .7rem; color: #99ebd4; font-size: clamp(1.75rem, 4.5vw, 3.25rem); letter-spacing: -.055em; font-weight: 800; line-height: 1.25; }
+.scale-line { height: 7px; border-radius: 5px; background: linear-gradient(90deg,#53869d,#8ce8cd); }
+.scale-panel p:last-child { margin: .85rem 0 0; font-size: .88rem; color: #d5e7ea; }
+.scale-panel a { color: #a7efdb; }
+main { padding-block: 2rem 3rem; }
+.chapter-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: .75rem; }
+.chapter { display: flex; flex-direction: column; align-items: flex-start; padding: 1rem; gap: .18rem; border: 1px solid var(--line); border-radius: 13px; background: white; text-decoration: none; color: var(--ink); }
+.chapter:hover { border-color: #6aa298; background: #f9fffd; }
+.chapter-icon { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 7px; background: #e3f3ee; color: var(--teal); font-size: 1.15rem; margin-bottom: .33rem; }
+.chapter span:last-child { font-size: .88rem; color: var(--muted); }
+.directory { margin-top: 2.5rem; }
+h2 { font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1.25; letter-spacing: -.045em; margin: 0 0 .9rem; }
+.search-tools { border: 1px solid var(--line); border-radius: 14px; background: white; padding: 1rem; }
+.search-tools label { display: block; font-size: .92rem; font-weight: 700; margin-bottom: .35rem; }
+.search-row { display: flex; gap: .6rem; }
+input, button { font: inherit; }
+input { min-width: 0; width: 100%; border: 1px solid #9eb2b5; border-radius: 8px; padding: .55rem .75rem; color: var(--ink); }
+button { cursor: pointer; background: white; color: var(--ink); }
+.clear { border: 1px solid #9eb2b5; border-radius: 8px; padding: .42rem .8rem; white-space: nowrap; }
+.filters { display: flex; flex-wrap: wrap; gap: .43rem; border: 0; margin: .75rem 0 0; padding: 0; }
+.filters button { border: 1px solid var(--line); border-radius: 20px; padding: .28rem .75rem; font-size: .9rem; }
+button:hover { border-color: var(--teal); }
+.filters button[aria-pressed=true] { background: var(--teal); border-color: var(--teal); color: white; }
+.result-count { color: var(--muted); font-size: .9rem; margin: .65rem 0 0; }
+.verdict-legend { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 .85rem; }
+.verdict { display: inline-flex; align-items: center; gap: .35em; padding: .27em .55em; border-radius: 99px; font-size: .86rem; font-weight: 700; white-space: nowrap; }
+.verdict::before { content: ""; flex: none; width: .57em; height: .57em; border-radius: 50%; background: var(--signal); }
+.verdict-fact { --signal: #168149; color: #145b35; background: #e5f6eb; }
+.verdict-partial { --signal: #b67900; color: #6c4900; background: #fff1c6; }
+.verdict-false { --signal: #c32f3e; color: #922131; background: #fde8eb; }
+.fact-table-wrap { margin-top: 1rem; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; background: white; }
+.fact-table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; }
+.fact-table th, .fact-table td { padding: .85rem .95rem; vertical-align: top; }
+.fact-table thead { color: white; background: var(--navy); }
+.fact-table thead th:first-child { width: 39%; }
+.fact-table thead .verdict-cell { width: 7.25rem; }
+.fact-table .verdict-cell { text-align: right; }
+.group-heading { color: var(--teal); background: #eaf4f1; }
+.fact-row { border-top: 1px solid var(--line); }
+.fact-row > th { font-weight: 600; }
+.fact-row:target > * { background: #edf9f5; }
+.fact-topic { display: block; margin-bottom: .18rem; font-size: .82rem; font-weight: 700; color: var(--teal); }
+.references { display: flex; flex-wrap: wrap; gap: .15rem .75rem; margin-top: .4rem; font-size: .83rem; }
+.empty { border: 1px dashed #9eb2b5; border-radius: 9px; padding: 1rem; }
+.source-panel { border-top: 1px solid var(--line); margin-top: 2.7rem; padding-top: 1.6rem; }
+.source-list { padding-left: 1.15rem; columns: 2; column-gap: 2.2rem; margin-bottom: 0; }
+.source-list li { margin-bottom: .38rem; break-inside: avoid; }
+.footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; padding-block: .9rem; }
+.footer p { margin: 0; }
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 36px); }
+  .hero-grid { gap: 1.4rem; grid-template-columns: 1fr; }
+  .chapter-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .source-list { columns: 1; }
+  .fact-table { font-size: .86rem; line-height: 1.5; }
+  .fact-table th, .fact-table td { padding: .55rem .42rem; }
+  .fact-table thead th:first-child { width: 36%; }
+  .fact-table thead .verdict-cell { width: 5.6rem; }
+  .fact-table .verdict { font-size: .73rem; }
+  .fact-topic, .references { font-size: .76rem; }
+}
+@media (max-width: 420px) {
+  .bar .wrap { align-items: flex-start; flex-direction: column; gap: .35rem; }
+  .chapter { padding: .75rem; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">본문 바로가기</a>
+<header class="bar" id="top">
+  <div class="wrap">
+    <p class="brand"><span class="brand-dot" aria-hidden="true"></span>신용평가 백과사전</p>
+    <nav aria-label="주 메뉴"><a href="#chapters">분야별 보기</a><a href="#directory">팩트체크</a><a href="#sources">공식 출처</a></nav>
+  </div>
+</header>
+<section class="hero" aria-labelledby="title">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="hero-label">대한민국 개인 신용평가</p>
+      <h1 id="title">개인 신용평가<br>백과사전</h1>
+      <p>신용점수가 어떻게 산출되는지, 내 정보를 어디에서 확인하는지, 잘못된 기록에 어떻게 대응하는지 찾아보세요.</p>
+    </div>
+    <div class="scale-panel">
+      <p class="scale-name">개인신용평점 범위</p>
+      <p class="scale-value">1–1,000점</p>
+      <div class="scale-line" aria-hidden="true"></div>
+      <p>금융회사는 심사할 때 이 점수를 참고합니다. <a href="#score">개인신용평점</a></p>
+    </div>
+  </div>
+</section>
+<main class="wrap" id="content">
+  <section id="chapters" aria-labelledby="chapter-heading">
+    <h2 id="chapter-heading">분야별 보기</h2>
+    <div class="chapter-grid"><a href="#basics" class="chapter" data-category="basics"><span class="chapter-icon" aria-hidden="true">◈</span><strong>기초 개념</strong><span>신용점수와 금융회사 심사의 구조</span></a>
+<a href="#factors" class="chapter" data-category="factors"><span class="chapter-icon" aria-hidden="true">▤</span><strong>평가 요소</strong><span>상환이력, 부채수준과 거래정보</span></a>
+<a href="#manage" class="chapter" data-category="manage"><span class="chapter-icon" aria-hidden="true">◎</span><strong>조회·관리</strong><span>점수와 등록 정보 확인 방법</span></a>
+<a href="#rights" class="chapter" data-category="rights"><span class="chapter-icon" aria-hidden="true">◇</span><strong>소비자 권리</strong><span>무료 열람, 정정과 설명 요구</span></a></div>
+  </section>
+  <section class="directory" id="directory" aria-labelledby="directory-heading">
+    <h2 id="directory-heading" tabindex="-1">개인 신용평가 팩트체크</h2>
+    <div class="verdict-legend" role="group" aria-label="판정 범례"><span class="verdict verdict-fact">Fact</span> <span class="verdict verdict-partial">부분 사실</span> <span class="verdict verdict-false">거짓</span></div>
+    <div class="search-tools" hidden>
+      <label for="query">용어 또는 상황 검색</label>
+      <div class="search-row">
+        <input type="search" id="query" placeholder="예: 신용점수, 연체, 정정" autocomplete="off">
+        <button type="button" class="clear" id="clear">초기화</button>
+      </div>
+      <div class="filters" role="group" aria-label="분야 필터">
+        <button type="button" data-filter="all" aria-pressed="true">전체</button>
+        <button type="button" data-filter="basics" aria-pressed="false">기초 개념</button>
+<button type="button" data-filter="factors" aria-pressed="false">평가 요소</button>
+<button type="button" data-filter="manage" aria-pressed="false">조회·관리</button>
+<button type="button" data-filter="rights" aria-pressed="false">소비자 권리</button>
+      </div>
+      <div class="filters" role="group" aria-label="판정 필터">
+        <button type="button" data-verdict-filter="all" aria-pressed="true">모든 판정</button>
+        <button type="button" data-verdict-filter="fact" aria-pressed="false">Fact</button>
+        <button type="button" data-verdict-filter="partial" aria-pressed="false">부분 사실</button>
+        <button type="button" data-verdict-filter="false" aria-pressed="false">거짓</button>
+      </div>
+      <p class="result-count" id="result-count" role="status"></p>
+    </div>
+    <p class="empty" id="empty" hidden>일치하는 주장이 없습니다. 검색어 또는 필터를 바꿔 보세요.</p>
+    <div class="fact-table-wrap">
+      <table class="fact-table" aria-labelledby="directory-heading">
+        <thead><tr><th scope="col">검증 항목과 주장</th><th scope="col">판정 근거·출처</th><th scope="col" class="verdict-cell">판정</th></tr></thead>
+        <tbody data-group="basics" id="basics">
+          <tr class="group-heading"><th scope="rowgroup" colspan="3">기초 개념</th></tr>
+          <tr class="fact-row" id="score" data-verdict="fact" data-keywords="신용점수 신용도 상환 가능성">
+            <th scope="row"><span class="fact-topic">개인신용평점</span>KCB와 NICE는 개인신용평점을 1~1,000점으로 산출한다.</th>
+            <td>두 회사는 신용정보를 토대로 향후 연체 위험을 점수화한다. 모형에서 점수가 높을수록 상대적으로 낮은 위험을 뜻한다.<div class="references"><a href="https://www.allcredit.co.kr/screen/sc7624965107">KCB 점수 안내</a> <a href="https://www.credit.co.kr/ib20/mnu/BZWCACCCS11">NICE 평가체계 공시</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-fact">Fact</span></td>
+          </tr>
+          <tr class="fact-row" id="score-use" data-verdict="fact" data-keywords="">
+            <th scope="row"><span class="fact-topic">개인신용평점</span>금융회사는 개인신용평점을 거래 심사에 참고한다.</th>
+            <td>외부 개인신용평점은 금융회사 내부 심사에 쓰이는 참고 지표 중 하나다.<div class="references"><a href="https://www.allcredit.co.kr/screen/sc7624965107">KCB 점수 안내</a> <a href="https://www.fsc.go.kr/no010101/75101">금융위원회 점수제 안내</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-fact">Fact</span></td>
+          </tr>
+          <tr class="fact-row" id="score-system" data-verdict="partial" data-keywords="신용등급 점수제 등급제">
+            <th scope="row"><span class="fact-topic">신용점수제</span>2021년 1월 1일부터 개인신용평가가 등급제에서 점수제로 전환됐다.</th>
+            <td>개인신용평가회사가 제공하던 1~10등급이 점수로 바뀌었다. 금융회사 내부신용등급과 기업·개인사업자 신용등급은 전환 대상에서 제외됐다.<div class="references"><a href="https://www.fsc.go.kr/no010101/75101">금융위원회 점수제 안내</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-partial">부분 사실</span></td>
+          </tr>
+          <tr class="fact-row" id="cb" data-verdict="fact" data-keywords="KCB NICE 코리아크레딧뷰로 올크레딧 나이스 신용평가사 점수 차이">
+            <th scope="row"><span class="fact-topic">개인신용평가회사(CB)</span>KCB와 NICE는 각자 평가모형을 사용하므로 같은 사람의 점수가 다를 수 있다.</th>
+            <td>두 회사는 각각 보유한 신용정보와 자체 모형으로 평점을 산출해 제공한다.<div class="references"><a href="https://m.allcredit.co.kr/down/KCB_Credit_Evaluation_System.pdf">KCB 평가체계 공시</a> <a href="https://www.credit.co.kr/ib20/mnu/BZWCACCCS11">NICE 평가체계 공시</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-fact">Fact</span></td>
+          </tr>
+          <tr class="fact-row" id="css" data-verdict="fact" data-keywords="내부 신용평가 대출 심사 카드 발급 금리 한도">
+            <th scope="row"><span class="fact-topic">금융회사 내부평가(CSS)</span>금융회사는 자체 평가 기준으로 대출이나 카드 발급을 심사한다.</th>
+            <td>고객이 제공한 정보, 자체 거래정보, 외부 신용정보 등을 활용할 수 있다. 같은 외부 점수라도 금융회사와 상품별로 승인 여부, 금리, 한도가 달라질 수 있다.<div class="references"><a href="https://www.allcredit.co.kr/screen/sc7624965107">KCB 점수 안내</a> <a href="https://www.fsc.go.kr/no010101/75101">금융위원회 점수제 안내</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-fact">Fact</span></td>
+          </tr>
+          <tr class="fact-row" id="dsr" data-verdict="fact" data-keywords="DSR 상환능력 대출규제 연소득">
+            <th scope="row"><span class="fact-topic">총부채원리금상환비율(DSR)</span>DSR의 기본 산식은 산정 대상 대출의 연간 원리금 상환액을 연소득으로 나누는 것이다.</th>
+            <td>연간 원리금이 1,200만 원이고 연소득이 4,000만 원이면 30%다. 실제 심사에서는 상품과 적용 규정에 따라 포함할 대출과 원리금 산정 방식이 달라진다.<div class="references"><a href="https://www.fsc.go.kr/no010101/73190">금융위원회 DSR 산정 안내</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-fact">Fact</span></td>
+          </tr>
+        </tbody>
+        <tbody data-group="factors" id="factors">
+          <tr class="group-heading"><th scope="rowgroup" colspan="3">평가 요소</th></tr>
+          <tr class="fact-row" id="repayment" data-verdict="fact" data-keywords="연체 납부 결제일 상환 이력">
+            <th scope="row"><span class="fact-topic">상환이력</span>현재 연체와 과거 상환 이력은 신용평가에 활용된다.</th>
+            <td>평가회사는 채무 상환 이력을 본다. 연체가 반영되는 조건과 기간은 정보 종류와 회사 기준에 따라 다르다.<div class="references"><a href="https://m.allcredit.co.kr/down/KCB_Credit_Evaluation_System.pdf">KCB 평가체계 공시</a> <a href="https://www.credit.co.kr/ib20/mnu/BZWCACCCS11">NICE 평가체계 공시</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-fact">Fact</span></td>
+          </tr>
+          <tr class="fact-row" id="debt" data-verdict="fact" data-keywords="대출 잔액 보증 채무 부채 수준">
+            <th scope="row"><span class="fact-topic">부채수준</span>대출 잔액, 새로 받은 대출, 보증채무는 신용평가에 활용될 수 있다.</th>
+            <td>평가회사는 대출 규모와 거래 이력을 보고 상환 부담을 판단한다. NICE는 장차 갚아야 할 수 있는 보증채무도 부채수준 평가에 활용한다고 공시한다.<div class="references"><a href="https://m.allcredit.co.kr/down/KCB_Credit_Evaluation_System.pdf">KCB 평가체계 공시</a> <a href="https://www.credit.co.kr/ib20/mnu/BZWCACCCS11">NICE 평가체계 공시</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-fact">Fact</span></td>
+          </tr>
+          <tr class="fact-row" id="history" data-verdict="fact" data-keywords="거래 이력 신용이력 부족 씬파일러 카드 개설">
+            <th scope="row"><span class="fact-topic">신용거래기간</span>평가회사는 계좌 개설 이력 등으로 신용거래기간을 파악한다.</th>
+            <td>NICE 공시는 최초·최근 개설 시점 등을, KCB 공시는 대출·카드 개설과 해지 이력을 활용한다고 설명한다.<div class="references"><a href="https://m.allcredit.co.kr/down/KCB_Credit_Evaluation_System.pdf">KCB 평가체계 공시</a> <a href="https://www.credit.co.kr/ib20/mnu/BZWCACCCS11">NICE 평가체계 공시</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-fact">Fact</span></td>
+          </tr>
+          <tr class="fact-row" id="limited-history" data-verdict="fact" data-keywords="">
+            <th scope="row"><span class="fact-topic">신용거래기간</span>신용거래 이력이 적으면 평가에 활용할 거래정보도 적다.</th>
+            <td>KCB는 신용거래 경험이 없는 경우 신용을 판단할 근거가 부족하다고 설명한다.<div class="references"><a href="https://m.allcredit.co.kr/down/KCB_Credit_Evaluation_System.pdf">KCB 평가체계 공시</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-fact">Fact</span></td>
+          </tr>
+          <tr class="fact-row" id="patterns" data-verdict="fact" data-keywords="카드 사용 체크카드 거래 패턴 이용형태">
+            <th scope="row"><span class="fact-topic">신용거래형태</span>신용·체크카드 이용과 대출 종류 및 이용 방식은 평가자료가 될 수 있다.</th>
+            <td>회사별 모형에 따라 카드 사용 내역, 대출을 받은 기관과 상품 종류 등 여러 거래정보를 반영한다.<div class="references"><a href="https://m.allcredit.co.kr/down/KCB_Credit_Evaluation_System.pdf">KCB 평가체계 공시</a> <a href="https://www.credit.co.kr/ib20/mnu/BZWCACCCS11">NICE 평가체계 공시</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-fact">Fact</span></td>
+          </tr>
+          <tr class="fact-row" id="alternative-data" data-verdict="fact" data-keywords="비금융 마이데이터 통신비 공과금 소득">
+            <th scope="row"><span class="fact-topic">비금융정보와 마이데이터</span>성실 납부내역, 소득 증빙, 일부 마이데이터는 신용평가에 활용될 수 있다.</th>
+            <td>NICE는 제출한 통신요금·공과금 납부실적과 소득 증빙, 저축성 금융자산 거래내역 등을 공시한다. 반영 항목과 조건은 회사별로 다르다.<div class="references"><a href="https://m.allcredit.co.kr/down/KCB_Credit_Evaluation_System.pdf">KCB 평가체계 공시</a> <a href="https://www.credit.co.kr/ib20/mnu/BZWMFPPSC20">NICE 점수 변동 요인</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-fact">Fact</span></td>
+          </tr>
+          <tr class="fact-row" id="weights" data-verdict="fact" data-keywords="가중치 비중 평가모형 점수 변동">
+            <th scope="row"><span class="fact-topic">평가요소 활용비중</span>평가요소의 공시 비중은 기준 모형과 대상 집단에 따라 달라질 수 있다.</th>
+            <td>KCB는 일반고객과 장기연체 경험고객을 구분해 공시한다. 요소별 공시 비중은 모형에서 요소를 활용하는 정도이며, 개인별 점수 변동 폭은 거래정보와 해당 모형에 따라 달라질 수 있다.<div class="references"><a href="https://m.allcredit.co.kr/down/KCB_Credit_Evaluation_System.pdf">KCB 평가체계 공시</a> <a href="https://www.credit.co.kr/ib20/mnu/BZWCACCCS11">NICE 평가체계 공시</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-fact">Fact</span></td>
+          </tr>
+        </tbody>
+        <tbody data-group="manage" id="manage">
+          <tr class="group-heading"><th scope="rowgroup" colspan="3">조회·관리</th></tr>
+          <tr class="fact-row" id="self-check" data-verdict="fact" data-keywords="내 점수 본인 조회 신용조회 올크레딧 지키미">
+            <th scope="row"><span class="fact-topic">신용점수 조회</span>KCB 올크레딧과 NICE지키미에서 본인의 점수와 신용정보를 확인할 수 있다.</th>
+            <td>두 회사가 본인 조회 서비스를 운영한다. 점수 추이를 비교할 때는 평가회사와 조회일, 제공된 변동 사유를 함께 확인하면 비교 기준을 맞출 수 있다.<div class="references"><a href="https://www.allcredit.co.kr/screen/sc9418185040">KCB 무료 신용조회</a> <a href="https://www.credit.co.kr/ib20/mnu/BZWMFPNSC10">NICE 무료 신용조회</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-fact">Fact</span></td>
+          </tr>
+          <tr class="fact-row" id="credit-report" data-verdict="fact" data-keywords="크레딧포유 신용정보원 Credit4U 신용보고서">
+            <th scope="row"><span class="fact-topic">대출·연체·보증 내역 열람</span>크레딧포유에서 한국신용정보원에 등록된 본인 정보를 무료로 열람할 수 있다.</th>
+            <td>본인 확인 후 대출·연체·보증 등 등록 정보를 볼 수 있다. 최근 상환이나 거래 변동을 확인할 때는 등록 시점도 살펴볼 수 있다.<div class="references"><a href="https://www.credit4u.or.kr/">한국신용정보원 크레딧포유</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-fact">Fact</span></td>
+          </tr>
+          <tr class="fact-row" id="score-drop" data-verdict="fact" data-keywords="점수 하락 변동 원인 등락 정정">
+            <th scope="row"><span class="fact-topic">신용점수가 달라졌을 때</span>점수 변동 사유가 제공되면 실제 거래 내역과 비교할 수 있다.</th>
+            <td>같은 평가회사의 점수를 날짜별로 비교하고, 최근 대출 실행·상환이나 연체 등록·해제 내역을 살펴볼 수 있다. 기록이 사실과 다르면 정정청구를 할 수 있다.<div class="references"><a href="https://m.allcredit.co.kr/down/KCB_Credit_Evaluation_System.pdf">KCB 평가체계 공시</a> <a href="https://www.credit.co.kr/ib20/mnu/BZWMFPPSC20">NICE 점수 변동 요인</a> <a href="https://www.credit4u.or.kr/">한국신용정보원 크레딧포유</a> <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032032973">신용정보법 제38조</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-fact">Fact</span></td>
+          </tr>
+          <tr class="fact-row" id="delinquency" data-verdict="fact" data-keywords="미납 연체 해제 연체 기록 점수 회복">
+            <th scope="row"><span class="fact-topic">연체 상환과 기록</span>연체를 갚은 뒤에도 과거 연체 이력이 평가에 쓰일 수 있다.</th>
+            <td>반영 기간과 영향은 평가회사와 연체정보 유형별로 다르다. 금융회사의 납부 처리와 신용정보의 등록 상태는 각각 확인할 수 있다.<div class="references"><a href="https://m.allcredit.co.kr/down/KCB_Credit_Evaluation_System.pdf">KCB 평가체계 공시</a> <a href="https://www.credit.co.kr/ib20/mnu/BZWCACCCS11">NICE 평가체계 공시</a> <a href="https://www.credit4u.or.kr/">한국신용정보원 크레딧포유</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-fact">Fact</span></td>
+          </tr>
+          <tr class="fact-row" id="own-inquiry" data-verdict="fact" data-keywords="조회 불이익 조회 기록 신용점수 하락 조회 영향">
+            <th scope="row"><span class="fact-topic">본인 조회와 점수</span>KCB와 NICE의 평가 기준에서 본인 조회만으로 신용점수가 내려가지 않는다.</th>
+            <td>두 회사는 신용조회 기록을 개인신용평가에 반영하지 않는다.<div class="references"><a href="https://m.allcredit.co.kr/down/KCB_Credit_Evaluation_System.pdf#page=9">KCB 평가체계 공시</a> <a href="https://www.credit.co.kr/ib20/mnu/BZWCACCCS11">NICE 평가체계 공시</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-fact">Fact</span></td>
+          </tr>
+          <tr class="fact-row" id="own-inquiry-myth" data-verdict="false" data-keywords="조회 불이익 조회 기록 신용점수 하락 조회 영향">
+            <th scope="row"><span class="fact-topic">본인 조회와 점수 · 오해</span>본인이 신용점수를 조회하면 점수가 내려간다.</th>
+            <td>KCB와 NICE는 조회정보를 개인신용평가에 반영하지 않는다고 공시한다.<div class="references"><a href="https://m.allcredit.co.kr/down/KCB_Credit_Evaluation_System.pdf">KCB 평가체계 공시</a> <a href="https://www.credit.co.kr/ib20/mnu/BZWCACCCS11">NICE 평가체계 공시</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-false">거짓</span></td>
+          </tr>
+          <tr class="fact-row" id="new-credit" data-verdict="fact" data-keywords="">
+            <th scope="row"><span class="fact-topic">신용거래와 점수</span>실제로 대출을 받거나 카드를 개설하면 거래 내역이 평가자료가 될 수 있다.</th>
+            <td>평가회사는 대출과 카드 개설 등 신용거래 정보를 거래기간이나 거래형태 등의 평가에 활용할 수 있다.<div class="references"><a href="https://m.allcredit.co.kr/down/KCB_Credit_Evaluation_System.pdf">KCB 평가체계 공시</a> <a href="https://www.credit.co.kr/ib20/mnu/BZWCACCCS11">NICE 평가체계 공시</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-fact">Fact</span></td>
+          </tr>
+          <tr class="fact-row" id="delinquency-myth" data-verdict="false" data-keywords="">
+            <th scope="row"><span class="fact-topic">연체 상환과 기록 · 오해</span>연체금을 갚으면 과거 연체 이력은 항상 즉시 평가에서 빠진다.</th>
+            <td>NICE와 KCB는 일부 연체 이력을 변제 후에도 일정 기간 활용한다고 공시한다.<div class="references"><a href="https://m.allcredit.co.kr/down/KCB_Credit_Evaluation_System.pdf">KCB 평가체계 공시</a> <a href="https://www.credit.co.kr/ib20/mnu/BZWCACCCS11">NICE 평가체계 공시</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-false">거짓</span></td>
+          </tr>
+        </tbody>
+        <tbody data-group="rights" id="rights">
+          <tr class="group-heading"><th scope="rowgroup" colspan="3">소비자 권리</th></tr>
+          <tr class="fact-row" id="free-access" data-verdict="fact" data-keywords="무료신용조회 열람권 무료 조회 제39조">
+            <th scope="row"><span class="fact-topic">신용평점 무료 열람권</span>법에서 정한 개인신용평가회사에 4개월마다 1회 이상 무료 열람 또는 교부를 요청할 수 있다.</th>
+            <td>대상은 개인신용평점과 그 산출에 사용된 개인신용정보 등이다. 시행령은 전문개인신용평가회사를 무료 열람 의무 대상에서 제외한다.<div class="references"><a href="https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1025128225">신용정보법 제39조</a> <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lspttninfSeq=159339">신용정보법 시행령 제34조</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-fact">Fact</span></td>
+          </tr>
+          <tr class="fact-row" id="free-schedule" data-verdict="fact" data-keywords="">
+            <th scope="row"><span class="fact-topic">무료 조회 이용 기간</span>KCB와 NICE의 공식 무료 조회는 각각 1~4월, 5~8월, 9~12월에 한 번씩 신청할 수 있다.</th>
+            <td>두 회사의 공식 안내에 각 신청 회차와 이용 조건이 명시돼 있다.<div class="references"><a href="https://www.allcredit.co.kr/screen/sc9418185040">KCB 무료 신용조회</a> <a href="https://www.credit.co.kr/ib20/mnu/BZWMFPNSC10">NICE 무료 신용조회</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-fact">Fact</span></td>
+          </tr>
+          <tr class="fact-row" id="correction" data-verdict="fact" data-keywords="오류 잘못된 연체 증빙 제38조">
+            <th scope="row"><span class="fact-topic">신용정보 정정청구</span>본인 신용정보에 사실과 다른 내용이 있으면 보유 기관에 정정을 청구할 수 있다.</th>
+            <td>해당 정보를 보유한 신용정보회사 등에 본인 확인 후 청구할 수 있다.<div class="references"><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032032973">신용정보법 제38조</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-fact">Fact</span></td>
+          </tr>
+          <tr class="fact-row" id="correction-duty" data-verdict="fact" data-keywords="">
+            <th scope="row"><span class="fact-topic">정정청구 처리</span>정당한 사유가 인정되면 보유 기관은 자료를 조사하고 오류가 있거나 사실 확인이 어려운 정보를 정정하거나 삭제한다.</th>
+            <td>신용정보법은 해당 정보의 제공·이용을 중단하고 조사하도록 정한다.<div class="references"><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032032973">신용정보법 제38조</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-fact">Fact</span></td>
+          </tr>
+          <tr class="fact-row" id="explanation" data-verdict="fact" data-keywords="자동화평가 알고리즘 설명 요청 대출 거절 제36조의2">
+            <th scope="row"><span class="fact-topic">자동화평가 설명요구</span>법령이 정한 기관에 대상 업무의 자동화평가 여부와 결과에 대한 설명을 요구할 수 있다.</th>
+            <td>개인신용평가회사 등 법령상 대상 기관에 평가 결과, 주요 기준, 사용한 기초정보의 개요 등을 요청할 수 있다.<div class="references"><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1025127741">신용정보법 제36조의2</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-fact">Fact</span></td>
+          </tr>
+          <tr class="fact-row" id="objection" data-verdict="fact" data-keywords="이의신청 이의제기 재평가 재산정 재산출">
+            <th scope="row"><span class="fact-topic">자동화평가 이의제기와 재산출</span>대상 자동화평가에 유리한 정보를 제출하거나 기초정보 정정·삭제 또는 결과 재산출을 요구할 수 있다.</th>
+            <td>기초정보가 부정확하거나 최신 정보가 아니라고 판단하면 정정·삭제 또는 재산출을 요구할 수 있다. 법에서 정한 거절 사유가 적용될 수 있다.<div class="references"><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1025127741">신용정보법 제36조의2</a></div></td>
+            <td class="verdict-cell"><span class="verdict verdict-fact">Fact</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="source-panel" id="sources" aria-labelledby="sources-heading">
+    <h2 id="sources-heading">공식 출처</h2>
+    <ul class="source-list"><li><a href="https://www.allcredit.co.kr/screen/sc7624965107">KCB 점수 안내</a></li><li><a href="https://m.allcredit.co.kr/down/KCB_Credit_Evaluation_System.pdf">KCB 평가체계 공시</a></li><li><a href="https://www.credit.co.kr/ib20/mnu/BZWCACCCS11">NICE 평가체계 공시</a></li><li><a href="https://www.credit.co.kr/ib20/mnu/BZWMFPPSC20">NICE 점수 변동 요인</a></li><li><a href="https://www.fsc.go.kr/no010101/75101">금융위원회 점수제 안내</a></li><li><a href="https://www.fsc.go.kr/no010101/73190">금융위원회 DSR 산정 안내</a></li><li><a href="https://www.credit4u.or.kr/">한국신용정보원 크레딧포유</a></li><li><a href="https://www.allcredit.co.kr/screen/sc9418185040">KCB 무료 신용조회</a></li><li><a href="https://www.credit.co.kr/ib20/mnu/BZWMFPNSC10">NICE 무료 신용조회</a></li><li><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1025127741">신용정보법 제36조의2</a></li><li><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032032973">신용정보법 제38조</a></li><li><a href="https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1025128225">신용정보법 제39조</a></li><li><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lspttninfSeq=159339">신용정보법 시행령 제34조</a></li></ul>
+  </section>
+</main>
+<footer class="footer"><div class="wrap"><p>자료 확인일 <time datetime="2026-12-02">2026년 12월 2일</time></p></div></footer>
+<script>
+"use strict";
+const query = document.querySelector("#query");
+const categoryFilters = [...document.querySelectorAll("[data-filter]")];
+const verdictFilters = [...document.querySelectorAll("[data-verdict-filter]")];
+const empty = document.querySelector("#empty");
+const status = document.querySelector("#result-count");
+const factTable = document.querySelector(".fact-table-wrap");
+let category = "all";
+let verdict = "all";
+
+function normalize(value) {
+  return value.normalize("NFKC").toLocaleLowerCase("ko");
+}
+
+const searchableGroups = [...document.querySelectorAll("[data-group]")].map(group => ({
+  group,
+  rows: [...group.querySelectorAll(".fact-row")].map(row => {
+    const text = normalize(row.textContent + " " + row.dataset.keywords);
+    return { row, text, compactText: text.replace(/\s+/g, "") };
+  })
+}));
+
+function filterFacts() {
+  const words = normalize(query.value).trim().split(/\s+/).filter(Boolean);
+  let count = 0;
+  for (const { group, rows } of searchableGroups) {
+    let visible = false;
+    for (const { row, text, compactText } of rows) {
+      const matches = (category === "all" || group.dataset.group === category)
+        && (verdict === "all" || row.dataset.verdict === verdict)
+        && words.every(word => text.includes(word) || compactText.includes(word));
+      row.hidden = !matches;
+      if (matches) {
+        count += 1;
+        visible = true;
+      }
+    }
+    group.hidden = !visible;
+  }
+
+  for (const button of categoryFilters) {
+    button.setAttribute("aria-pressed", String(button.dataset.filter === category));
+  }
+  for (const button of verdictFilters) {
+    button.setAttribute("aria-pressed", String(button.dataset.verdictFilter === verdict));
+  }
+  empty.hidden = count > 0;
+  factTable.hidden = count === 0;
+  status.textContent = "검색 결과 " + count + "개";
+}
+
+function openLinkedEntry() {
+  const entry = document.getElementById(location.hash.slice(1));
+  if (!entry?.matches(".fact-row, [data-group]")) return;
+
+  query.value = "";
+  category = "all";
+  verdict = "all";
+  filterFacts();
+  entry.scrollIntoView();
+}
+
+query.addEventListener("input", filterFacts);
+for (const button of categoryFilters) {
+  button.addEventListener("click", () => {
+    category = button.dataset.filter;
+    filterFacts();
+  });
+}
+for (const button of verdictFilters) {
+  button.addEventListener("click", () => {
+    verdict = button.dataset.verdictFilter;
+    filterFacts();
+  });
+}
+for (const chapter of document.querySelectorAll("[data-category]")) {
+  chapter.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    query.value = "";
+    category = chapter.dataset.category;
+    verdict = "all";
+    filterFacts();
+    document.querySelector("#directory-heading").focus();
+    document.querySelector("#directory").scrollIntoView();
+  });
+}
+document.querySelector("#clear").addEventListener("click", () => {
+  query.value = "";
+  category = "all";
+  verdict = "all";
+  filterFacts();
+  query.focus();
+});
+window.addEventListener("hashchange", openLinkedEntry);
+document.querySelector(".scale-panel a").addEventListener("click", () => {
+  if (location.hash === "#score") openLinkedEntry();
+});
+filterFacts();
+document.querySelector(".search-tools").hidden = false;
+openLinkedEntry();
+</script>
+</body>
+</html>
